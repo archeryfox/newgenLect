@@ -130,8 +130,15 @@ function makeQr(text,size=qrSize){
    });
    qrFallback.textContent='Если камера не распознаёт код, попробуйте увеличить яркость экрана.';
  }catch(err){
-   qrstage.innerHTML='<span style="color:#9b2948;padding:12px">Не удалось сформировать QR-код.</span>';
-   qrFallback.textContent='Текст слайда: '+String(text);
+   const fallbackImage=document.createElement('img');
+   fallbackImage.alt='QR-код слайда';
+   fallbackImage.src='https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(String(text));
+   fallbackImage.onerror=()=>{
+     qrstage.innerHTML='<span style="color:#9b2948;padding:12px">Не удалось сформировать QR-код.</span>';
+     qrFallback.textContent='Текст слайда: '+String(text);
+   };
+   qrstage.appendChild(fallbackImage);
+   qrFallback.textContent='Генератор не загрузился — используем резервный сервис.';
  }
 }
 function setQrSize(size,render=true){
