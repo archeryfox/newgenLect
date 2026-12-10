@@ -60,7 +60,7 @@ ul.clean{padding-left:20px;color:var(--muted);font-size:17px;line-height:1.7}
   </footer>
 </div>
 <aside class="presenter" id="notes"><h3>Подсказка ведущему</h3><p id="notesText"></p></aside>
-<div class="qrback" id="qrback"><div class="qrbox"><h3>Забрать слайд на телефон</h3><p>Откройте камеру или сканер QR. В коде — текст и главная мысль текущего слайда.</p><div class="qr-controls"><button id="qrSmaller" type="button" aria-label="Уменьшить QR-код" disabled>−</button><span id="qrSizeLabel">220 px</span><button id="qrLarger" type="button" aria-label="Увеличить QR-код">+</button></div><div class="qrstage" id="qrstage"><span style="color:#667">Готовим QR…</span></div><p id="qrFallback"></p><button class="close" id="closeQr">Закрыть</button></div></div>
+<div class="qrback" id="qrback"><div class="qrbox"><h3>Забрать слайд на телефон</h3><p>Откройте камеру или сканер QR. В коде — текст и главная мысль текущего слайда.</p><div class="qr-controls"><button id="qrSmaller" type="button" aria-label="Уменьшить QR-код">−</button><span id="qrSizeLabel">280 px</span><button id="qrLarger" type="button" aria-label="Увеличить QR-код">+</button></div><div class="qrstage" id="qrstage"><span style="color:#667">Готовим QR…</span></div><p id="qrFallback"></p><button class="close" id="closeQr">Закрыть</button></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 if(!window.QRCode){
@@ -113,7 +113,7 @@ document.getElementById('notesBtn').onclick=()=>notes.classList.toggle('open');
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='Escape'){document.getElementById('qrback').classList.remove('open');notes.classList.remove('open')}});
 const qrback=document.getElementById('qrback'),qrstage=document.getElementById('qrstage'),qrFallback=document.getElementById('qrFallback');
 const qrSizeLabel=document.getElementById('qrSizeLabel'),qrSmaller=document.getElementById('qrSmaller'),qrLarger=document.getElementById('qrLarger');
-let qrText='',qrSize=220;
+let qrText='',qrSize=280;
 function makeQr(text,size=qrSize){
  qrstage.innerHTML='';
  try{
@@ -163,7 +163,7 @@ document.getElementById('qrBtn').onclick=()=>{
   text:current.plain || 'Текст для этого слайда пока не добавлен.'
  };
  qrText=JSON.stringify(payload);
- setQrSize(220,false);
+ setQrSize(280,false);
  makeQr(qrText,qrSize);
 };
 qrSmaller.onclick=()=>setQrSize(qrSize-60);
