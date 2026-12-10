@@ -103,7 +103,7 @@ function render(){
 document.getElementById('prev').onclick=()=>{if(index>0){index--;render()}};
 document.getElementById('next').onclick=()=>{index=index===slides.length-1?0:index+1;render()};
 document.getElementById('notesBtn').onclick=()=>notes.classList.toggle('open');
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='Escape'){document.getElementById('qrback').classList.remove('open');notes.classList.remove('open')}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.getElementById('prev').click()}if(e.key==='Escape'){document.getElementById('qrback').classList.remove('open');notes.classList.remove('open')}});
 const qrback=document.getElementById('qrback'),qrstage=document.getElementById('qrstage'),qrFallback=document.getElementById('qrFallback');
 const qrSizeLabel=document.getElementById('qrSizeLabel'),qrSmaller=document.getElementById('qrSmaller'),qrLarger=document.getElementById('qrLarger');
 let qrText='',qrSize=280;

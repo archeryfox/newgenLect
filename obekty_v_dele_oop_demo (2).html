@@ -12,7 +12,7 @@ button{font:inherit;cursor:pointer;border:0}
 .deck{height:100%;display:flex;flex-direction:column}.top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #ffffff12;color:var(--muted);font-size:12px;letter-spacing:.13em;text-transform:uppercase}
 .brand{color:var(--ink);font-weight:800;letter-spacing:.08em}.brand span{color:var(--cyan)}
 .progress{height:3px;background:#ffffff12}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));transition:width .25s}
-.stage{flex:1;display:grid;place-items:center;padding:24px 5vw;min-height:0}.slide{width:min(1120px,100%);max-height:100%;overflow:auto;animation:appear .28s ease}
+.stage{flex:1;display:grid;place-items:center;padding:24px 5vw;min-height:0}.slide{width:min(1120px,100%);max-height:100%;overflow:auto;animation:appear .28s ease forwards;opacity:1}
 @keyframes appear{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
 .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800;margin-bottom:16px}
 h1{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px;max-width:900px}
@@ -61,14 +61,7 @@ ul.clean{padding-left:20px;color:var(--muted);font-size:17px;line-height:1.7}
 </div>
 <aside class="presenter" id="notes"><h3>Подсказка ведущему</h3><p id="notesText"></p></aside>
 <div class="qrback" id="qrback"><div class="qrbox"><h3>Забрать слайд на телефон</h3><p>Откройте камеру или сканер QR. В коде — текст и главная мысль текущего слайда.</p><div class="qr-controls"><button id="qrSmaller" type="button" aria-label="Уменьшить QR-код">−</button><span id="qrSizeLabel">280 px</span><button id="qrLarger" type="button" aria-label="Увеличить QR-код">+</button></div><div class="qrstage" id="qrstage"><span style="color:#667">Готовим QR…</span></div><p id="qrFallback"></p><button class="close" id="closeQr">Закрыть</button></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-if(!window.QRCode){
- const fallback=document.createElement('script');
- fallback.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
- document.head.appendChild(fallback);
-}
-</script>
+
 <script>
 const slides = [
 {time:"0–2 МИН · ЗАЦЕПКА",title:"ОБЪЕКТЫ<br>В ДЕЛЕ",sub:"Как устроен код, который управляет нашим миром?",body:`<div class="grid2"><div><p class="lead">Каждый день ты пользуешься десятками программ. Но что, если под капотом у игры, TikTok и приложения доставки есть общий язык?</p><span class="tag">Игры</span><span class="tag">Соцсети</span><span class="tag">Приложения</span><p style="margin-top:22px">Сегодня разберёмся, как из простых данных собираются целые цифровые миры.</p></div><div class="visual"><div style="display:flex;gap:16px;align-items:center"><div style="font-size:56px">🎮</div><div style="font-size:56px">📱</div><div style="font-size:56px">☕</div></div><div class="pill">ОДИН ПОДХОД — МНОГО МИРОВ</div></div></div>`,notes:"Начни с вопроса: «Кто сегодня открывал игру, соцсеть или доставку еды?» Попроси назвать приложение. Скажи: за разными интерфейсами скрываются похожие инженерные идеи.",plain:"Объекты в деле. Как устроен код, который управляет нашим миром? Из простых данных собираются целые цифровые миры."},
@@ -110,36 +103,23 @@ function render(){
 document.getElementById('prev').onclick=()=>{if(index>0){index--;render()}};
 document.getElementById('next').onclick=()=>{index=index===slides.length-1?0:index+1;render()};
 document.getElementById('notesBtn').onclick=()=>notes.classList.toggle('open');
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='Escape'){document.getElementById('qrback').classList.remove('open');notes.classList.remove('open')}});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.getElementById('prev').click()}if(e.key==='Escape'){document.getElementById('qrback').classList.remove('open');notes.classList.remove('open')}});
 const qrback=document.getElementById('qrback'),qrstage=document.getElementById('qrstage'),qrFallback=document.getElementById('qrFallback');
 const qrSizeLabel=document.getElementById('qrSizeLabel'),qrSmaller=document.getElementById('qrSmaller'),qrLarger=document.getElementById('qrLarger');
 let qrText='',qrSize=280;
 function makeQr(text,size=qrSize){
  qrstage.innerHTML='';
  try{
-   if(!window.QRCode) throw new Error('QR library is unavailable');
-   // Создаём новый контейнер при каждом открытии, чтобы QR не оставался от прошлого слайда.
-   const target=document.createElement('div');
-   qrstage.appendChild(target);
-   new window.QRCode(target,{
-     text:String(text),
-     width:size,
-     height:size,
-     colorDark:'#101827',
-     colorLight:'#ffffff',
-     correctLevel:window.QRCode.CorrectLevel.M
-   });
+   const img=document.createElement('img');
+   img.src='https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(String(text));
+   img.alt='QR-код слайда';
+   img.style.maxWidth=size+'px';
+   img.style.maxHeight=size+'px';
+   qrstage.appendChild(img);
    qrFallback.textContent='Если камера не распознаёт код, попробуйте увеличить яркость экрана.';
  }catch(err){
-   const fallbackImage=document.createElement('img');
-   fallbackImage.alt='QR-код слайда';
-   fallbackImage.src='https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+'&data='+encodeURIComponent(String(text));
-   fallbackImage.onerror=()=>{
-     qrstage.innerHTML='<span style="color:#9b2948;padding:12px">Не удалось сформировать QR-код.</span>';
-     qrFallback.textContent='Текст слайда: '+String(text);
-   };
-   qrstage.appendChild(fallbackImage);
-   qrFallback.textContent='Генератор не загрузился — используем резервный сервис.';
+   qrstage.innerHTML='<span style="color:#9b2948;padding:12px">Не удалось сформировать QR-код.</span>';
+   qrFallback.textContent='Текст слайда: '+String(text);
  }
 }
 function setQrSize(size,render=true){
