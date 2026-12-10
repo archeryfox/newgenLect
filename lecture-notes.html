@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101522">
+  <title>Конспект лекции · Объекты в деле</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101522;
+      --panel: #191f30;
+      --panel-raised: #20283a;
+      --ink: #f3f5fb;
+      --muted: #a6afc2;
+      --line: #343d52;
+      --accent: #76e4d1;
+      --danger: #ff9a9a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 75% 0, #263450 0, transparent 38%), var(--bg);
+      color: var(--ink);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, select, textarea { font: inherit; }
+    button {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: var(--panel-raised);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .wrap { width: min(760px, 100%); margin: 0 auto; padding: 32px 18px 56px; }
+    header { margin-bottom: 24px; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 6px 0 8px; font-size: clamp(30px, 7vw, 46px); line-height: 1.05; letter-spacing: -.04em; }
+    h2 { margin: 0; font-size: 19px; }
+    p { margin: 8px 0; color: var(--muted); }
+    .panel {
+      margin: 14px 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #191f30eF;
+      box-shadow: 0 16px 40px #0002;
+    }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .primary { border-color: var(--accent); background: var(--accent); color: #10211f; font-weight: 750; }
+    .danger { color: var(--danger); }
+    .camera-frame {
+      margin-top: 14px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #080b11;
+    }
+    .camera {
+      width: 100%;
+      max-height: 340px;
+      display: block;
+      background: #080b11;
+      object-fit: contain;
+      transform-origin: center;
+      transition: transform .12s ease;
+    }
+    .camera-frame[hidden], .camera-controls[hidden] { display: none; }
+    .camera-controls { margin-top: 12px; }
+    .camera-controls label { margin-top: 0; }
+    .zoom-controls { display: flex; align-items: center; gap: 10px; }
+    .zoom-controls button { width: 44px; height: 44px; padding: 0; font-size: 24px; line-height: 1; }
+    .zoom-controls input[type="range"] { flex: 1; min-width: 0; accent-color: var(--accent); }
+    .focus-control { display: flex; align-items: center; gap: 8px; margin-top: 12px !important; color: var(--ink) !important; }
+    .focus-control input { accent-color: var(--accent); }
+    .status { min-height: 24px; margin: 10px 0 0; font-size: 14px; }
+    .status.error { color: var(--danger); }
+    textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #111726;
+      color: var(--ink);
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    label { display: block; margin: 14px 0 6px; color: var(--muted); font-size: 14px; }
+    .note { padding: 16px 0; border-top: 1px solid var(--line); }
+    .note:first-child { border-top: 0; padding-top: 4px; }
+    .note-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; color: var(--muted); font-size: 13px; }
+    .note-text { margin: 9px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .slide-note { padding: 10px 0; border-top: 1px solid var(--line); }
+    .slide-note:first-child { border-top: 0; }
+    .slide-note-title { color: var(--accent); font-weight: 700; }
+    .slide-note-text { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .note-actions { display: flex; gap: 8px; }
+    .empty { padding: 24px 0 8px; text-align: center; color: var(--muted); }
+    .hint { font-size: 13px; }
+    @media (max-width: 520px) {
+      .wrap { padding: 24px 14px 40px; }
+      .panel { padding: 16px; }
+      .panel-head { align-items: flex-start; flex-direction: column; }
+      .row button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Конспект лекции · 40 минут</div>
+      <h1>Объекты в деле</h1>
+      <p>Сканируйте QR-коды слайдов по очереди — они соберутся в один конспект в правильном порядке.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="scan-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="scan-title">Сканировать QR</h2>
+          <p class="hint">Наведите камеру на QR-код со слайда. Сканирование доступно в поддерживаемых браузерах по HTTPS или на localhost.</p>
+        </div>
+        <div class="row">
+          <button class="primary" id="start-scan" type="button">Включить камеру</button>
+          <button id="stop-scan" type="button" disabled>Остановить</button>
+        </div>
+      </div>
+      <div class="camera-frame" id="camera-frame" hidden>
+        <video class="camera" id="camera" autoplay muted playsinline></video>
+      </div>
+      <div class="camera-controls" id="camera-controls" hidden>
+        <label for="zoom">Масштаб: <output id="zoom-value">1×</output></label>
+        <div class="zoom-controls">
+          <button id="zoom-out" type="button" aria-label="Уменьшить масштаб" disabled>−</button>
+          <input id="zoom" type="range" min="1" max="3" step="0.1" value="1">
+          <button id="zoom-in" type="button" aria-label="Увеличить масштаб">+</button>
+        </div>
+        <label class="focus-control"><input id="autofocus" type="checkbox" checked> Автофокус</label>
+        <p class="hint" id="camera-capabilities"></p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="manual-title">
+      <h2 id="manual-title">Добавить заметку</h2>
+      <label for="topic">Тема лекции</label>
+      <select id="topic">
+        <option>Основы программирования</option>
+        <option>Классы и объекты</option>
+        <option>Инкапсуляция, наследование, полиморфизм</option>
+        <option>Абстракция и архитектура</option>
+        <option>Паттерны и фреймворки</option>
+        <option>ИИ и инженерное мышление</option>
+        <option>Другое</option>
+      </select>
+      <label for="note-input">Текст заметки или содержимое QR</label>
+      <textarea id="note-input" placeholder="Напишите заметку или вставьте сюда текст, если камера недоступна"></textarea>
+      <div class="row" style="margin-top: 10px">
+        <button class="primary" id="add-note" type="button">Сохранить заметку</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="notes-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="notes-title">Мой конспект <span id="note-count"></span></h2>
+          <p class="hint">Заметки хранятся только в этом браузере.</p>
+        </div>
+        <div class="row">
+          <button id="export-notes" type="button">Скачать .txt</button>
+          <button class="danger" id="clear-notes" type="button">Очистить</button>
+        </div>
+      </div>
+      <div id="notes-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'lecture-notes-objects-in-action';
+    const camera = document.getElementById('camera');
+    const cameraFrame = document.getElementById('camera-frame');
+    const cameraControls = document.getElementById('camera-controls');
+    const zoomControl = document.getElementById('zoom');
+    const zoomValue = document.getElementById('zoom-value');
+    const zoomInButton = document.getElementById('zoom-in');
+    const zoomOutButton = document.getElementById('zoom-out');
+    const autofocusControl = document.getElementById('autofocus');
+    const capabilitiesText = document.getElementById('camera-capabilities');
+    const status = document.getElementById('status');
+    const noteInput = document.getElementById('note-input');
+    const topicSelect = document.getElementById('topic');
+    const notesList = document.getElementById('notes-list');
+    const scanCanvas = document.createElement('canvas');
+    const scanContext = scanCanvas.getContext('2d');
+    let notes = loadNotes();
+    let stream = null;
+    let videoTrack = null;
+    let detector = null;
+    let scanFrame = 0;
+    let scanning = false;
+    let editingId = null;
+    let zoomMode = 'digital';
+    let zoomLevel = 1;
+    let focusModes = [];
+
+    function loadNotes() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : [];
+        return Array.isArray(parsed) ? parsed.filter(note =>
+          note && typeof note.text === 'string' && typeof note.createdAt === 'string' && !Number.isNaN(Date.parse(note.createdAt))
+        ) : [];
+      } catch {
+        showStatus('Не удалось прочитать сохранённые заметки. Можно продолжить, но старые данные недоступны.', true);
+        return [];
+      }
+    }
+
+    function showStatus(message, isError = false) {
+      status.textContent = message;
+      status.classList.toggle('error', isError);
+    }
+
+    function saveNotes() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        renderNotes();
+      } catch {
+        showStatus('Не удалось сохранить заметку в браузере. Проверьте свободное место или настройки приватности.', true);
+      }
+    }
+
+    function addNote(text, fromScan = false) {
+      const cleanText = text.trim();
+      if (!cleanText) {
+        showStatus('Введите текст заметки или отсканируйте QR-код.', true);
+        return;
+      }
+      if (editingId && !fromScan) {
+        notes = notes.map(note => note.id === editingId
+          ? { id: note.id, topic: topicSelect.value, text: cleanText, createdAt: note.createdAt }
+          : note);
+        editingId = null;
+        document.getElementById('add-note').textContent = 'Сохранить заметку';
+      } else {
+        notes.unshift({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          topic: topicSelect.value,
+          text: cleanText,
+          createdAt: new Date().toISOString()
+        });
+      }
+      noteInput.value = '';
+      saveNotes();
+      showStatus('Заметка сохранена.');
+    }
+
+    function parseLectureSlide(value) {
+      try {
+        const payload = JSON.parse(value);
+        if (
+          payload?.type !== 'lecture-slide' ||
+          payload.version !== 1 ||
+          typeof payload.lectureId !== 'string' ||
+          !Number.isInteger(payload.slide) ||
+          !Number.isInteger(payload.total) ||
+          payload.slide < 1 ||
+          payload.total < payload.slide ||
+          typeof payload.title !== 'string' ||
+          typeof payload.time !== 'string' ||
+          typeof payload.text !== 'string'
+        ) return null;
+        return {
+          lectureId: payload.lectureId,
+          slide: payload.slide,
+          total: payload.total,
+          title: payload.title,
+          time: payload.time,
+          text: payload.text
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function recordScannedQr(value) {
+      const slide = parseLectureSlide(value);
+      if (!slide) {
+        addNote(value, true);
+        return;
+      }
+
+      let note = notes.find(item => item.kind === 'lecture' && item.lectureId === slide.lectureId);
+      if (note && note.total !== slide.total) {
+        showStatus('В QR-коде не совпадает общее число слайдов. Проверьте, что сканируете одну версию лекции.', true);
+        return;
+      }
+      if (!note) {
+        note = {
+          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          kind: 'lecture',
+          lectureId: slide.lectureId,
+          topic: 'Объекты в деле',
+          text: '',
+          total: slide.total,
+          slides: [],
+          createdAt: new Date().toISOString()
+        };
+        notes.unshift(note);
+      }
+      note.slides = note.slides.filter(item => item.index !== slide.slide);
+      note.slides.push({ index: slide.slide, title: slide.title, time: slide.time, text: slide.text });
+      note.slides.sort((left, right) => left.index - right.index);
+      note.updatedAt = new Date().toISOString();
+      saveNotes();
+      showStatus(`Слайд ${slide.slide} из ${slide.total} добавлен в единый конспект (${note.slides.length} из ${slide.total}).`);
+    }
+
+    function formatDate(value) {
+      return new Intl.DateTimeFormat('ru-RU', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
+    }
+
+    function renderNotes() {
+      document.getElementById('note-count').textContent = `(${notes.length})`;
+      notesList.replaceChildren();
+      if (!notes.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'Пока пусто. Отсканируйте QR слайда или добавьте заметку вручную.';
+        notesList.append(empty);
+        return;
+      }
+      for (const note of notes) {
+        const article = document.createElement('article');
+        article.className = 'note';
+        const meta = document.createElement('div');
+        meta.className = 'note-meta';
+        const topic = document.createElement('strong');
+        topic.textContent = note.topic || 'Другое';
+        const date = document.createElement('time');
+        date.dateTime = note.createdAt;
+        date.textContent = formatDate(note.createdAt);
+        const content = document.createElement('div');
+        if (note.kind === 'lecture' && Array.isArray(note.slides)) {
+          const progress = document.createElement('p');
+          progress.className = 'hint';
+          progress.textContent = `${note.slides.length} из ${note.total} слайдов`;
+          content.append(progress);
+          for (const slide of note.slides) {
+            const entry = document.createElement('section');
+            entry.className = 'slide-note';
+            const heading = document.createElement('div');
+            heading.className = 'slide-note-title';
+            heading.textContent = `Слайд ${slide.index} · ${slide.title} · ${slide.time}`;
+            const text = document.createElement('p');
+            text.className = 'slide-note-text';
+            text.textContent = slide.text;
+            entry.append(heading, text);
+            content.append(entry);
+          }
+        } else {
+          const text = document.createElement('p');
+          text.className = 'note-text';
+          text.textContent = note.text;
+          content.append(text);
+        }
+        const actions = document.createElement('div');
+        actions.className = 'note-actions';
+        const edit = document.createElement('button');
+        edit.type = 'button';
+        edit.textContent = 'Изменить';
+        edit.addEventListener('click', () => {
+          editingId = note.id;
+          noteInput.value = note.kind === 'lecture' && Array.isArray(note.slides)
+            ? note.slides.map(slide => `Слайд ${slide.index} · ${slide.title}\n${slide.text}`).join('\n\n')
+            : note.text;
+          topicSelect.value = note.topic || 'Другое';
+          document.getElementById('add-note').textContent = 'Сохранить изменения';
+          noteInput.focus();
+          showStatus('Измените текст или тему и сохраните заметку.');
+        });
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'danger';
+        remove.textContent = 'Удалить';
+        remove.addEventListener('click', () => {
+          notes = notes.filter(item => item.id !== note.id);
+          if (editingId === note.id) {
+            editingId = null;
+            document.getElementById('add-note').textContent = 'Сохранить заметку';
+          }
+          saveNotes();
+          showStatus('Заметка удалена.');
+        });
+        meta.append(topic, date);
+        actions.append(edit, remove);
+        article.append(meta, content, actions);
+        notesList.append(article);
+      }
+    }
+
+    function stopScanner(message = 'Камера остановлена.', isError = false) {
+      scanning = false;
+      cancelAnimationFrame(scanFrame);
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = null;
+      }
+      videoTrack = null;
+      camera.srcObject = null;
+      cameraFrame.hidden = true;
+      cameraControls.hidden = true;
+      camera.style.transform = 'scale(1)';
+      document.getElementById('start-scan').disabled = false;
+      document.getElementById('stop-scan').disabled = true;
+      if (message) showStatus(message, isError);
+    }
+
+    function configureCameraControls(track) {
+      const capabilities = track.getCapabilities?.() || {};
+      const zoom = capabilities.zoom;
+      const startupConstraints = [];
+      if (zoom && Number.isFinite(zoom.min) && Number.isFinite(zoom.max) && zoom.max > zoom.min) {
+        zoomMode = 'native';
+        zoomControl.min = String(zoom.min);
+        zoomControl.max = String(zoom.max);
+        zoomControl.step = String(zoom.step || 0.1);
+        zoomControl.value = String(zoom.min);
+        startupConstraints.push({ zoom: zoom.min });
+      } else {
+        zoomMode = 'digital';
+        zoomControl.min = '1';
+        zoomControl.max = '3';
+        zoomControl.step = '0.1';
+        zoomControl.value = '1';
+      }
+      zoomLevel = Number(zoomControl.value);
+      zoomValue.textContent = `${zoomLevel.toFixed(1)}×`;
+      updateZoomButtons();
+
+      focusModes = Array.isArray(capabilities.focusMode) ? capabilities.focusMode : [];
+      const hasAutofocus = focusModes.includes('continuous');
+      const canDisableAutofocus = focusModes.includes('manual') || focusModes.includes('single-shot');
+      autofocusControl.checked = hasAutofocus;
+      autofocusControl.disabled = !hasAutofocus || !canDisableAutofocus;
+      capabilitiesText.textContent = `${zoomMode === 'native' ? 'Аппаратный зум' : 'Цифровой зум'} · ${
+        hasAutofocus ? 'автофокус доступен' : 'автофокус управляется камерой'
+      }`;
+
+      if (hasAutofocus) startupConstraints.push({ focusMode: 'continuous' });
+      if (startupConstraints.length) {
+        track.applyConstraints({ advanced: startupConstraints }).catch(() => {
+          capabilitiesText.textContent = 'Не удалось применить настройки масштаба или фокуса; используется режим камеры по умолчанию.';
+        });
+      }
+    }
+
+    function applyZoom() {
+      zoomLevel = Number(zoomControl.value);
+      updateZoomButtons();
+      if (zoomMode === 'digital' || !videoTrack) return;
+      videoTrack.applyConstraints({ advanced: [{ zoom: zoomLevel }] }).catch(() => {
+        zoomMode = 'digital';
+        zoomControl.min = '1';
+        zoomControl.max = '3';
+        zoomControl.step = '0.1';
+        zoomLevel = Math.min(3, Math.max(1, zoomLevel));
+        zoomControl.value = String(zoomLevel);
+        camera.style.transform = `scale(${zoomLevel})`;
+        updateZoomButtons();
+        capabilitiesText.textContent = 'Аппаратный зум недоступен — используется цифровой.';
+      });
+    }
+
+    function updateZoomButtons() {
+      zoomOutButton.disabled = Number(zoomControl.value) <= Number(zoomControl.min);
+      zoomInButton.disabled = Number(zoomControl.value) >= Number(zoomControl.max);
+    }
+
+    function changeZoom(direction) {
+      const step = Number(zoomControl.step) || 0.1;
+      const next = Number(zoomControl.value) + direction * step;
+      zoomControl.value = String(Math.min(Number(zoomControl.max), Math.max(Number(zoomControl.min), Number(next.toFixed(2)))));
+      zoomLevel = Number(zoomControl.value);
+      zoomValue.textContent = `${zoomLevel.toFixed(1)}×`;
+      if (zoomMode === 'digital') camera.style.transform = `scale(${zoomLevel})`;
+      applyZoom();
+    }
+
+    function setAutofocus(enabled) {
+      if (!videoTrack) return;
+      const mode = enabled ? 'continuous' : focusModes.includes('manual') ? 'manual' : 'single-shot';
+      videoTrack.applyConstraints({ advanced: [{ focusMode: mode }] }).catch(() => {
+        autofocusControl.checked = !enabled;
+        showStatus('Не удалось изменить режим автофокуса. Оставлен режим камеры по умолчанию.', true);
+      });
+    }
+
+    function getScanSource() {
+      if (zoomMode !== 'digital' || zoomLevel <= 1 || !scanContext || !camera.videoWidth || !camera.videoHeight) return camera;
+      const width = camera.videoWidth;
+      const height = camera.videoHeight;
+      const cropWidth = width / zoomLevel;
+      const cropHeight = height / zoomLevel;
+      scanCanvas.width = width;
+      scanCanvas.height = height;
+      scanContext.drawImage(camera, (width - cropWidth) / 2, (height - cropHeight) / 2, cropWidth, cropHeight, 0, 0, width, height);
+      return scanCanvas;
+    }
+
+    async function scanNextFrame() {
+      if (!scanning) return;
+      try {
+        const codes = await detector.detect(getScanSource());
+        if (codes.length && codes[0].rawValue) {
+          const value = codes[0].rawValue;
+          stopScanner('');
+          recordScannedQr(value);
+          return;
+        }
+      } catch {
+        stopScanner('Не удалось считать QR-код. Попробуйте ещё раз или вставьте его текст вручную.', true);
+        return;
+      }
+      if (scanning) scanFrame = requestAnimationFrame(scanNextFrame);
+    }
+
+    async function startScanner() {
+      if (!('BarcodeDetector' in window)) {
+        showStatus('В этом браузере не поддерживается сканирование QR. Откройте страницу в поддерживаемом браузере или вставьте текст QR вручную.', true);
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) {
+        showStatus('Браузер не предоставляет доступ к камере. Откройте страницу по HTTPS или на localhost.', true);
+        return;
+      }
+      try {
+        detector = new BarcodeDetector({ formats: ['qr_code'] });
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        camera.srcObject = stream;
+        cameraFrame.hidden = false;
+        cameraControls.hidden = false;
+        await camera.play();
+        videoTrack = stream.getVideoTracks()[0];
+        if (videoTrack) configureCameraControls(videoTrack);
+        scanning = true;
+        document.getElementById('start-scan').disabled = true;
+        document.getElementById('stop-scan').disabled = false;
+        showStatus('Камера включена. Наведите её на QR-код.');
+        scanFrame = requestAnimationFrame(scanNextFrame);
+      } catch (error) {
+        stopScanner('');
+        showStatus(error.name === 'NotAllowedError'
+          ? 'Нет доступа к камере. Разрешите его в настройках браузера.'
+          : 'Не удалось включить камеру. Проверьте разрешения и попробуйте ещё раз.', true);
+      }
+    }
+
+    document.getElementById('start-scan').addEventListener('click', startScanner);
+    document.getElementById('stop-scan').addEventListener('click', () => stopScanner());
+    zoomControl.addEventListener('input', () => {
+      zoomLevel = Number(zoomControl.value);
+      zoomValue.textContent = `${zoomLevel.toFixed(1)}×`;
+      updateZoomButtons();
+      if (zoomMode === 'digital') camera.style.transform = `scale(${zoomControl.value})`;
+    });
+    zoomControl.addEventListener('change', applyZoom);
+    zoomInButton.addEventListener('click', () => changeZoom(1));
+    zoomOutButton.addEventListener('click', () => changeZoom(-1));
+    autofocusControl.addEventListener('change', () => setAutofocus(autofocusControl.checked));
+    document.getElementById('add-note').addEventListener('click', () => addNote(noteInput.value));
+    noteInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) addNote(noteInput.value);
+    });
+    document.getElementById('clear-notes').addEventListener('click', () => {
+      if (!notes.length || !confirm('Удалить все заметки этого конспекта?')) return;
+      notes = [];
+      editingId = null;
+      document.getElementById('add-note').textContent = 'Сохранить заметку';
+      saveNotes();
+      showStatus('Конспект очищен.');
+    });
+    document.getElementById('export-notes').addEventListener('click', () => {
+      if (!notes.length) {
+        showStatus('Сначала добавьте заметки для экспорта.', true);
+        return;
+      }
+      const exported = notes.map(note => {
+        if (note.kind === 'lecture' && Array.isArray(note.slides)) {
+          const slides = note.slides.map(slide =>
+            `Слайд ${slide.index} из ${note.total} · ${slide.title} · ${slide.time}\n${slide.text}`
+          ).join('\n\n');
+          return `[${formatDate(note.createdAt)}] ${note.topic}\n${slides}`;
+        }
+        return `[${formatDate(note.createdAt)}] ${note.topic || 'Другое'}\n${note.text}`;
+      });
+      const content = ['Конспект лекции: Объекты в деле', ...exported].join('\n\n');
+      const url = URL.createObjectURL(new Blob([content], { type: 'text/plain;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'konspekt-obekty-v-dele.txt';
+      link.click();
+      URL.revokeObjectURL(url);
+      showStatus('Конспект скачан.');
+    });
+
+    window.addEventListener('pagehide', () => stopScanner(''));
+    renderNotes();
+  </script>
+</body>
+</html>
