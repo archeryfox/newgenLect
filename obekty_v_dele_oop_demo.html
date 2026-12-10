@@ -36,7 +36,7 @@ h3{font-size:21px;margin:0 0 10px}p{color:var(--muted);font-size:clamp(16px,1.8v
 .question strong{font-size:19px}.answers{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.answers button,.action{border:1px solid #506487;background:#172440;color:var(--ink);padding:11px 15px;border-radius:12px;transition:.18s}.answers button:hover,.action:hover{border-color:var(--cyan);transform:translateY(-1px)}.answers button.correct{background:#17452f;border-color:#5acb89}.answers button.wrong{background:#4b2436;border-color:#ef789f}
 .feedback{min-height:25px;margin-top:10px;color:var(--green);font-size:14px}.footer{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-top:1px solid #ffffff12}.controls{display:flex;gap:9px;align-items:center}.action.primary{background:var(--cyan);color:#07121d;font-weight:850;border-color:var(--cyan)}.action:disabled{opacity:.35;cursor:not-allowed}.counter{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
 .presenter{position:fixed;right:18px;bottom:82px;width:min(390px,calc(100vw - 36px));background:#0d1528;border:1px solid #3b4e72;border-radius:17px;padding:17px;box-shadow:0 20px 60px #000a;z-index:5;display:none}.presenter.open{display:block}.presenter h3{color:var(--orange);font-size:13px;text-transform:uppercase;letter-spacing:.1em}.presenter p{font-size:14px;margin:0;color:#d0d9ed}
-.qrback{position:fixed;inset:0;background:#030711d9;display:none;place-items:center;z-index:10;padding:20px}.qrback.open{display:grid}.qrbox{width:min(430px,100%);background:#f7f8fc;color:#101827;border-radius:22px;padding:25px;text-align:center}.qrbox h3{font-size:22px}.qrbox p{color:#4d5870;font-size:14px}.qrstage{background:white;border-radius:14px;padding:12px;display:inline-grid;place-items:center;min-width:220px;min-height:220px}.qrstage canvas,.qrstage img{max-width:220px}.close{background:#e8edf7;color:#18233a;padding:10px 15px;border-radius:10px;margin-top:12px}
+.qrpopup{position:fixed;display:none;z-index:10}.qrpopup.open{display:block}.qrbox{width:min(430px,calc(100vw - 28px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#f7f8fc;color:#101827;border-radius:22px;padding:25px;text-align:center;box-shadow:0 16px 48px #0009}.qrbox h3{font-size:22px}.qrbox p{color:#4d5870;font-size:14px}.qrstage{background:white;border-radius:14px;padding:12px;display:inline-grid;place-items:center;min-width:220px;min-height:220px}.qrstage canvas,.qrstage img{max-width:220px}.close{background:#e8edf7;color:#18233a;padding:10px 15px;border-radius:10px;margin-top:12px}
 .qr-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.qr-controls button{min-width:42px;padding:7px 12px;font-size:20px}.qr-controls span{min-width:58px;color:#4d5870;font-size:14px}.qrstage{width:min(244px,100%);aspect-ratio:1;min-width:0;min-height:0}.qrstage canvas,.qrstage img{width:100%;max-width:100%;height:auto}
 .qrstage{display:flex;align-items:center;justify-content:center;overflow:hidden;margin-inline:auto}.qrstage>div{display:flex;width:100%;height:100%;align-items:center;justify-content:center}.qrstage canvas,.qrstage img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
 .pill{display:inline-block;background:#ffffff12;border-radius:99px;padding:7px 12px;color:var(--muted);font-size:13px}
@@ -55,13 +55,13 @@ ul.clean{padding-left:20px;color:var(--muted);font-size:17px;line-height:1.7}
     <div class="counter" id="counter">01 / 16</div>
     <div class="controls">
       <button class="action" id="notesBtn" title="Подсказки ведущему">Заметки</button>
-      <button class="action" id="qrBtn" title="Показать QR с текстом слайда">▦ QR</button>
+      <button class="action" id="qrBtn" title="Показать QR с текстом слайда" aria-haspopup="dialog" aria-expanded="false" aria-controls="qrpopup">▦ QR</button>
       <button class="action" id="prev">←</button><button class="action primary" id="next">Далее →</button>
     </div>
   </footer>
 </div>
 <aside class="presenter" id="notes"><h3>Подсказка ведущему</h3><p id="notesText"></p></aside>
-<div class="qrback" id="qrback"><div class="qrbox"><h3>Забрать слайд на телефон</h3><p>Откройте камеру или сканер QR. В коде — текст и главная мысль текущего слайда.</p><div class="qr-controls"><button id="qrSmaller" type="button" aria-label="Уменьшить QR-код">−</button><span id="qrSizeLabel">280 px</span><button id="qrLarger" type="button" aria-label="Увеличить QR-код">+</button></div><div class="qrstage" id="qrstage"><span style="color:#667">Готовим QR…</span></div><p id="qrFallback"></p><button class="close" id="closeQr">Закрыть</button></div></div>
+<div class="qrpopup" id="qrpopup" role="dialog" aria-modal="false" aria-label="QR-код текущего слайда"><div class="qrbox"><h3>Забрать слайд на телефон</h3><p>Откройте камеру или сканер QR. В коде — текст и главная мысль текущего слайда.</p><div class="qr-controls"><button id="qrSmaller" type="button" aria-label="Уменьшить QR-код">−</button><span id="qrSizeLabel">280 px</span><button id="qrLarger" type="button" aria-label="Увеличить QR-код">+</button></div><div class="qrstage" id="qrstage"><span style="color:#667">Готовим QR…</span></div><p id="qrFallback"></p><button class="close" id="closeQr">Закрыть</button></div></div>
 
 <script>
 const slides = [
@@ -104,10 +104,17 @@ function render(){
 document.getElementById('prev').onclick=()=>{if(index>0){index--;render()}};
 document.getElementById('next').onclick=()=>{index=index===slides.length-1?0:index+1;render()};
 document.getElementById('notesBtn').onclick=()=>notes.classList.toggle('open');
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.getElementById('prev').click()}if(e.key==='Escape'){document.getElementById('qrback').classList.remove('open');notes.classList.remove('open')}});
-const qrback=document.getElementById('qrback'),qrstage=document.getElementById('qrstage'),qrFallback=document.getElementById('qrFallback');
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.getElementById('prev').click()}if(e.key==='Escape'){closeQr();notes.classList.remove('open')}});
+const qrpopup=document.getElementById('qrpopup'),qrBtn=document.getElementById('qrBtn'),qrstage=document.getElementById('qrstage'),qrFallback=document.getElementById('qrFallback');
 const qrSizeLabel=document.getElementById('qrSizeLabel'),qrSmaller=document.getElementById('qrSmaller'),qrLarger=document.getElementById('qrLarger');
 let qrText='',qrSize=280;
+function positionQrPopup(){
+ const box=qrpopup.firstElementChild,button=qrBtn.getBoundingClientRect(),margin=12,gap=10;
+ const left=Math.max(margin,Math.min(button.left+button.width/2-box.offsetWidth/2,window.innerWidth-box.offsetWidth-margin));
+ const top=Math.max(margin,Math.min(button.top-box.offsetHeight-gap,window.innerHeight-box.offsetHeight-margin));
+ qrpopup.style.left=`${left}px`;qrpopup.style.top=`${top}px`;
+}
+function closeQr(){qrpopup.classList.remove('open');qrBtn.setAttribute('aria-expanded','false')}
 function makeQr(text,size=qrSize){
  qrstage.innerHTML='';
  try{
@@ -130,8 +137,8 @@ function setQrSize(size,render=true){
  qrstage.style.width=`min(${qrSize+24}px, 100%)`;
  if(render&&qrText)makeQr(qrText,qrSize);
 }
-document.getElementById('qrBtn').onclick=()=>{
- qrback.classList.add('open');
+qrBtn.onclick=()=>{
+ qrpopup.classList.add('open');qrBtn.setAttribute('aria-expanded','true');
  const current=slides[index];
  const payload={
   type:'lecture-slide',
@@ -146,11 +153,13 @@ document.getElementById('qrBtn').onclick=()=>{
  qrText=JSON.stringify(payload);
  setQrSize(280,false);
  makeQr(qrText,qrSize);
+ positionQrPopup();
 };
-qrSmaller.onclick=()=>setQrSize(qrSize-60);
-qrLarger.onclick=()=>setQrSize(qrSize+60);
-document.getElementById('closeQr').onclick=()=>qrback.classList.remove('open');
-qrback.onclick=e=>{if(e.target===qrback)qrback.classList.remove('open')};
+qrSmaller.onclick=()=>{setQrSize(qrSize-60);positionQrPopup()};
+qrLarger.onclick=()=>{setQrSize(qrSize+60);positionQrPopup()};
+document.getElementById('closeQr').onclick=closeQr;
+document.addEventListener('click',e=>{if(qrpopup.classList.contains('open')&&!qrpopup.contains(e.target)&&!qrBtn.contains(e.target))closeQr()});
+window.addEventListener('resize',()=>{if(qrpopup.classList.contains('open'))positionQrPopup()});
 const questions=[
 {q:"Что такое объект в ООП?",a:["Только число или строка","Данные и действия, объединённые в одну сущность","Список команд"],c:1,why:"Объект объединяет состояние (свойства) и поведение (методы)."},
 {q:"Класс — это…",a:["Чертёж или описание структуры объектов","Конкретный пользователь","Всегда отдельный файл"],c:0,why:"Класс задаёт общую структуру и поведение, а объекты — его экземпляры."},
