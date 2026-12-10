@@ -49,9 +49,9 @@ ul.clean{padding-left:20px;color:var(--muted);font-size:17px;line-height:1.7}
 <div class="deck">
   <header class="top"><div class="brand">CODE<span>/</span>LAB · УРОК №01</div><div>ОБЪЕКТЫ В ДЕЛЕ <span class="hide-mobile">· ИНТЕРАКТИВНЫЙ ЖУРНАЛ</span></div></header>
   <div class="progress"><i id="bar"></i></div>
-  <main class="stage"><article class="slide" id="slide"></article></main>
+  <main class="stage"><article class="slide" id="slide"><div class="kicker">0–2 МИН · ЗАЦЕПКА</div><h1>ОБЪЕКТЫ<br>В ДЕЛЕ</h1><p class="lead">Как устроен код, который управляет нашим миром?</p><div class="grid2"><div><p class="lead">Каждый день ты пользуешься десятками программ. Но что, если под капотом у игры, TikTok и приложения доставки есть общий язык?</p><span class="tag">Игры</span><span class="tag">Соцсети</span><span class="tag">Приложения</span><p style="margin-top:22px">Сегодня разберёмся, как из простых данных собираются целые цифровые миры.</p></div><div class="visual"><div style="display:flex;gap:16px;align-items:center"><div style="font-size:56px">🎮</div><div style="font-size:56px">📱</div><div style="font-size:56px">☕</div></div><div class="pill">ОДИН ПОДХОД — МНОГО МИРОВ</div></div></div></article></main>
   <footer class="footer">
-    <div class="counter" id="counter">01 / 16</div>
+    <div class="counter" id="counter">01 / 20</div>
     <div class="controls">
       <button class="action" id="notesBtn" title="Подсказки ведущему">Заметки</button>
       <button class="action" id="qrBtn" title="Показать QR с текстом слайда">▦ QR</button>
@@ -184,7 +184,7 @@ function showQuestion(){
  q.a.forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{if(answered)return;answered=true;if(i===q.c){score++;b.classList.add('correct');document.getElementById('qfeedback').textContent='Верно! '+q.why}else{b.classList.add('wrong');wrap.children[q.c].classList.add('correct');document.getElementById('qfeedback').textContent='Почти. '+q.why}document.getElementById('qnext').disabled=false};wrap.appendChild(b)});
 }
 document.getElementById('qnext').onclick=()=>{if(!answered)return;if(qi<questions.length-1){qi++;showQuestion()}else{document.getElementById('quiz').innerHTML=`<div class="visual"><div style="font-size:65px">🏁</div><h2 style="margin:10px 0">Квест пройден!</h2><div class="result">${score} из ${questions.length}</div><p>Главное — ты теперь видишь, как из данных и действий строятся большие программы.</p><button class="action primary" onclick="location.reload()">Пройти ещё раз</button></div>`}};
-render();
+requestAnimationFrame(render);
 </script>
 </body>
 </html>
