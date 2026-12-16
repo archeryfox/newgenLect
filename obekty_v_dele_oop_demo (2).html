@@ -13,8 +13,8 @@ button{font:inherit;cursor:pointer;border:0}
 .deck{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column}.top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #ffffff12;color:var(--muted);font-size:12px;letter-spacing:.04em}
 .brand{color:var(--ink);font-weight:700;letter-spacing:.02em}.brand span{color:var(--cyan)}
 .progress{height:3px;background:#ffffff12}.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--cyan);transition:transform .25s ease}
-.stage{flex:1;display:grid;place-items:center;padding:24px 5vw;min-height:0}.slide{width:min(1120px,100%);max-height:100%;overflow:hidden;animation:appear .28s ease forwards;opacity:1}
-@keyframes appear{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 5vw;min-height:0;overflow:hidden}.slide{width:min(1120px,100%);flex:none;overflow:visible;transform:scale(var(--fit-scale,1));transform-origin:center;animation:appear .28s ease forwards;opacity:1}
+@keyframes appear{from{opacity:.3}to{opacity:1}}
 .kicker{font-size:12px;letter-spacing:.04em;color:var(--cyan);font-weight:700;margin-bottom:16px}
 h1{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px;max-width:900px}
 h2{font-size:clamp(32px,4.6vw,58px);letter-spacing:-.045em;line-height:1.02;margin:0 0 22px}
@@ -37,7 +37,7 @@ h3{font-size:21px;margin:0 0 10px}p{color:var(--muted);font-size:clamp(16px,1.8v
 button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .feedback{min-height:25px;margin-top:10px;color:var(--green);font-size:14px}.footer{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-top:1px solid #ffffff12}.controls{display:flex;gap:9px;align-items:center}.action.primary{background:var(--cyan);color:#07121d;font-weight:700;border-color:var(--cyan)}.action:disabled{opacity:.35;cursor:not-allowed}.counter{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
 .presenter{position:fixed;right:18px;bottom:82px;width:min(390px,calc(100vw - 36px));background:#0d1528;border:1px solid #3b4e72;border-radius:17px;padding:17px;z-index:5;display:none}.presenter.open{display:block}.presenter h3{color:var(--orange);font-size:13px;letter-spacing:.03em}.presenter p{font-size:14px;margin:0;color:#d0d9ed}
-.qrpopup{position:fixed;display:none;z-index:10}.qrpopup.open{display:block}.qrbox{width:min(430px,calc(100vw - 28px));max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:#f7f8fc;color:#101827;border-radius:22px;padding:25px;text-align:center}.qrbox h3{font-size:22px}.qrbox p{color:#4d5870;font-size:14px}.qrstage{background:white;border-radius:14px;padding:12px;display:inline-grid;place-items:center;min-width:220px;min-height:220px}.qrstage canvas,.qrstage img{max-width:220px}.close{background:#e8edf7;color:#18233a;padding:10px 15px;border-radius:10px;margin-top:12px}
+.qrpopup{position:fixed;display:none;z-index:10}.qrpopup.open{display:block}.qrbox{width:min(430px,calc(100vw - 28px));background:#f7f8fc;color:#101827;border-radius:22px;padding:25px;text-align:center}.qrbox h3{font-size:22px}.qrbox p{color:#4d5870;font-size:14px}.qrstage{background:white;border-radius:14px;padding:12px;display:inline-grid;place-items:center;min-width:220px;min-height:220px}.qrstage canvas,.qrstage img{max-width:220px}.close{background:#e8edf7;color:#18233a;padding:10px 15px;border-radius:10px;margin-top:12px}
 .qr-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.qr-controls button{min-width:42px;padding:7px 12px;font-size:20px}.qr-controls span{min-width:58px;color:#4d5870;font-size:14px}.qrstage{width:min(244px,100%);aspect-ratio:1;min-width:0;min-height:0}.qrstage canvas,.qrstage img{width:100%;max-width:100%;height:auto}
 .qrstage{display:flex;align-items:center;justify-content:center;overflow:hidden;margin-inline:auto}.qrstage>div{display:flex;width:100%;height:100%;align-items:center;justify-content:center}.qrstage canvas,.qrstage img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
 .pill{display:inline-block;background:#ffffff12;border-radius:99px;padding:7px 12px;color:var(--muted);font-size:13px}
@@ -47,6 +47,11 @@ ul.clean{padding-left:20px;color:var(--muted);font-size:17px;line-height:1.7}
 @media(max-height:650px){.stage{padding-top:12px;padding-bottom:12px}.slide{max-height:100%}h1{font-size:clamp(36px,6vw,65px)}h2{font-size:clamp(28px,4vw,44px)}.card{padding:15px}.visual{min-height:140px}}
 .slide.compact h1{font-size:clamp(32px,5vw,64px);line-height:1;margin-bottom:12px}.slide.compact .kicker{font-size:11px;margin-bottom:8px}.slide.compact .lead{font-size:clamp(16px,1.7vw,21px);line-height:1.3}.slide.compact p{font-size:clamp(14px,1.4vw,17px);line-height:1.35;margin:7px 0}.slide.compact h3{font-size:18px;margin-bottom:7px}.slide.compact .grid2,.slide.compact .grid3{gap:10px}.slide.compact .card{padding:14px;border-radius:15px}.slide.compact .visual{min-height:125px;padding:13px}.slide.compact .diagram{gap:7px;margin:12px 0}.slide.compact .node{padding:10px 12px}.slide.compact .step{margin:8px 0;gap:10px}.slide.compact .question{padding:14px;margin-top:10px}.slide.compact .answers{gap:6px;margin-top:10px}.slide.compact .answers button{padding:8px 10px}.slide.compact .code{padding:11px 13px;font-size:13px;line-height:1.4}.slide.compact .big-label{font-size:20px;margin-bottom:6px}.slide.compact #qtext{font-size:clamp(18px,2vw,24px)!important;margin-top:8px!important}
 @media(max-height:760px){.stage{padding-top:12px;padding-bottom:12px}.slide.compact h1{font-size:clamp(30px,4.6vw,56px)}.slide.compact .visual{min-height:105px;padding:10px}.slide.compact .card{padding:11px}.slide.compact .diagram{margin:8px 0}.slide.compact .question{padding:11px}}
+@media(max-width:720px){.stage{padding:10px 12px}.footer{height:56px;padding:0 10px;gap:8px}.controls{gap:4px}.controls .action{padding:7px 8px;font-size:12px}.counter{font-size:11px}.slide.compact h1{font-size:clamp(25px,7vw,34px);line-height:1.04;margin-bottom:8px}.slide.compact h2{font-size:clamp(22px,6vw,32px);margin-bottom:8px}.slide.compact .lead{font-size:clamp(13px,3.8vw,16px);line-height:1.2}.slide.compact p{font-size:clamp(12px,3.3vw,14px);line-height:1.2;margin:5px 0}.slide.compact h3{font-size:16px;margin-bottom:6px}.slide.compact .grid2,.slide.compact .grid3{gap:7px}.slide.compact .card{padding:9px}.slide.compact .visual{min-height:0;padding:9px}.slide.compact .diagram{gap:5px;margin:8px 0}.slide.compact .node{min-width:0;padding:7px 9px;font-size:12px}.slide.compact .step{margin:5px 0;gap:7px}.slide.compact .question{padding:9px;margin-top:8px}.slide.compact .answers{gap:4px;margin-top:7px}.slide.compact .answers button{padding:6px 8px;font-size:12px}.slide.compact .code{padding:8px;font-size:11px;line-height:1.25}.slide.compact .quote{font-size:14px;line-height:1.25}.slide.compact .big-label{font-size:16px;margin-bottom:4px}}
+@media(max-width:420px){.top{padding:0 12px}.top>div:last-child{display:none}.brand{font-size:11px}.stage{padding:8px}.footer{padding:0 8px}.qrbox{padding:16px}.qrbox h3{font-size:19px}}
+@media(max-height:560px){.top{height:40px}.footer{height:50px}.stage{padding-top:6px;padding-bottom:6px}.qrbox{padding:14px}.qrbox h3{font-size:18px}.qrbox p{font-size:12px;margin:5px 0}.qr-controls{margin:6px 0}.close{margin-top:5px}}
+.slide{max-height:none}
+.qrbox{max-height:none;overflow:visible}
 
 /* Meetup stage style */
 body::before{content:none}
@@ -73,7 +78,6 @@ h1,h2{text-wrap:balance}.lead{position:relative;padding-left:16px;border-left:3p
   <footer class="footer">
     <div class="counter" id="counter">01 / 20</div>
     <div class="controls">
-      <button class="action" id="notesBtn" title="Подсказки ведущему">Заметки</button>
       <button class="action" id="qrBtn" title="Показать QR с текстом слайда" aria-haspopup="dialog" aria-expanded="false" aria-controls="qrpopup">▦ QR</button>
       <button class="action" id="prev">Назад</button><button class="action primary" id="next">Далее</button>
     </div>
@@ -106,12 +110,26 @@ const slides = [
 {time:"36–40 МИН · ФИНАЛЬНЫЙ КВИЗ",title:"ПРОВЕРИМ,<br>ЧТО ОСТАЛОСЬ В ГОЛОВЕ",sub:"5 вопросов. Это не экзамен — проверяем, как работает логика.",body:`<div id="quiz"><div class="pill" id="qnum">ВОПРОС 1 ИЗ 5</div><h3 id="qtext" style="font-size:25px;margin-top:17px">Что такое объект?</h3><div class="answers" id="qanswers"></div><div class="feedback" id="qfeedback"></div><button class="action primary" id="qnext" style="margin-top:15px" disabled>Следующий вопрос</button><div class="result" id="qresult"></div></div><a class="action primary practice-link" href="./csharp-oop-practice.html">Практические задачи</a>`,notes:"Проведи квиз как игру. После каждого ответа попроси коротко объяснить почему. В конце поздравь не за баллы, а за понимание связей между понятиями.",plain:"Финальная проверка: объект объединяет данные и действия; класс описывает структуру; инкапсуляция контролирует доступ; наследование расширяет; полиморфизм даёт разные реализации общего интерфейса."}
 ];
 let index=0;const compactSlides=new Set([2,3,8,9,10,11,12,15,16,17,18,19,20]);
-const slideEl=document.getElementById('slide'),bar=document.getElementById('bar'),counter=document.getElementById('counter'),notes=document.getElementById('notes'),notesText=document.getElementById('notesText');
+const slideEl=document.getElementById('slide'),stageEl=slideEl.parentElement,bar=document.getElementById('bar'),counter=document.getElementById('counter'),notes=document.getElementById('notes'),notesText=document.getElementById('notesText');
+function fitSlide(){
+ const style=getComputedStyle(stageEl);
+ const availableWidth=stageEl.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+ const availableHeight=stageEl.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+ slideEl.style.setProperty('--fit-scale','1');
+ const scale=Math.min(1,availableWidth/slideEl.scrollWidth,availableHeight/slideEl.scrollHeight);
+ slideEl.style.setProperty('--fit-scale',String(Math.max(.01,scale)));
+}
+new ResizeObserver(fitSlide).observe(slideEl);
+window.addEventListener('resize',()=>requestAnimationFrame(()=>{
+ slideEl.classList.toggle('compact',compactSlides.has(index+1)||window.innerWidth<=720||window.innerHeight<=760);
+ fitSlide();
+}));
 function render(){
- const s=slides[index];slideEl.innerHTML=`<div class="kicker">${s.time}</div><h1>${s.title}</h1>${s.sub?`<p class="lead">${s.sub}</p>`:''}${s.body}`;slideEl.classList.toggle('compact',compactSlides.has(index+1));slideEl.scrollTop=0;
+ const s=slides[index];slideEl.innerHTML=`<div class="kicker">${s.time}</div><h1>${s.title}</h1>${s.sub?`<p class="lead">${s.sub}</p>`:''}${s.body}`;slideEl.classList.toggle('compact',compactSlides.has(index+1)||window.innerWidth<=720||window.innerHeight<=760);slideEl.scrollTop=0;
  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.transform='scaleX('+((index+1)/slides.length)+')';
  document.getElementById('prev').disabled=index===0;document.getElementById('next').textContent=index===slides.length-1?'Начать сначала':'Далее';
  notesText.textContent=s.notes;notes.classList.remove('open');
+ fitSlide();
  slideEl.querySelectorAll('.answers[data-answer]').forEach(group=>group.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
    const expected=group.dataset.answer.toLowerCase(),chosen=btn.textContent.toLowerCase();
    group.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent.toLowerCase().includes(expected))b.classList.add('correct')});
@@ -126,15 +144,25 @@ function render(){
 }
 document.getElementById('prev').onclick=()=>{if(index>0){index--;render()}};
 document.getElementById('next').onclick=()=>{index=index===slides.length-1?0:index+1;render()};
-document.getElementById('notesBtn').onclick=()=>notes.classList.toggle('open');
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.getElementById('prev').click()}if(e.key==='Escape'){closeQr();notes.classList.remove('open')}});
+document.addEventListener('keydown',e=>{
+ const target=e.target;
+ const isEditable=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName));
+ if(!isEditable&&e.key.toLowerCase()==='t'&&!e.repeat){notes.classList.toggle('open');return}
+ if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();document.getElementById('next').click()}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();document.getElementById('prev').click()}
+ if(e.key==='Escape'){closeQr();notes.classList.remove('open')}
+});
 const qrpopup=document.getElementById('qrpopup'),qrBtn=document.getElementById('qrBtn'),qrstage=document.getElementById('qrstage'),qrFallback=document.getElementById('qrFallback');
 const qrSizeLabel=document.getElementById('qrSizeLabel'),qrSmaller=document.getElementById('qrSmaller'),qrLarger=document.getElementById('qrLarger');
 let qrText='',qrSize=280;
 function positionQrPopup(){
  const box=qrpopup.firstElementChild,button=qrBtn.getBoundingClientRect(),margin=12,gap=10;
- const left=Math.max(margin,Math.min(button.left+button.width/2-box.offsetWidth/2,window.innerWidth-box.offsetWidth-margin));
- const top=Math.max(margin,Math.min(button.top-box.offsetHeight-gap,window.innerHeight-box.offsetHeight-margin));
+ box.style.transform='scale(1)';
+ const scale=Math.min(1,(window.innerWidth-margin*2)/box.offsetWidth,(window.innerHeight-margin*2)/box.offsetHeight);
+ box.style.transform=`scale(${scale})`;box.style.transformOrigin='top left';
+ const width=box.offsetWidth*scale,height=box.offsetHeight*scale;
+ const left=Math.max(margin,Math.min(button.left+button.width/2-width/2,window.innerWidth-width-margin));
+ const top=Math.max(margin,Math.min(button.top-height-gap,window.innerHeight-height-margin));
  qrpopup.style.left=`${left}px`;qrpopup.style.top=`${top}px`;
 }
 function closeQr(){qrpopup.classList.remove('open');qrBtn.setAttribute('aria-expanded','false')}
