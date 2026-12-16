@@ -127,10 +127,14 @@ function render(){
  slideEl.querySelectorAll('.answers[data-answer]').forEach(group=>group.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
    const expected=group.dataset.answer.toLowerCase(),chosen=btn.textContent.toLowerCase();
    group.querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent.toLowerCase().includes(expected))b.classList.add('correct')});
-   if(chosen.includes(expected)){group.querySelector('.feedback').textContent='Верно. Хорошо уловил смысл.'}
-   else{btn.classList.add('wrong');group.querySelector('.feedback').textContent='Не совсем. Подсказка: подумай, что именно описывает значение или действие.'}
+   const feedback=group.parentElement.querySelector('.feedback');
+   if(chosen.includes(expected)){feedback.textContent='Верно. Хорошо уловил смысл.'}
+   else{btn.classList.add('wrong');feedback.textContent='Не совсем. Подсказка: подумай, что именно описывает значение или действие.'}
  })));
- if(index===slides.length-1)initQuiz();
+ if(index===slides.length-1){
+   initQuiz();
+   document.getElementById('qnext').onclick=advanceQuiz;
+ }
 }
 document.getElementById('prev').onclick=()=>{if(index>0){index--;render()}};
 document.getElementById('next').onclick=()=>{index=index===slides.length-1?0:index+1;render()};
@@ -204,7 +208,11 @@ function showQuestion(){
  const wrap=document.getElementById('qanswers');wrap.innerHTML='';document.getElementById('qfeedback').textContent='';document.getElementById('qnext').disabled=true;document.getElementById('qnext').textContent=qi===questions.length-1?'Показать результат':'Следующий вопрос →';document.getElementById('qresult').textContent='';answered=false;
  q.a.forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.onclick=()=>{if(answered)return;answered=true;if(i===q.c){score++;b.classList.add('correct');document.getElementById('qfeedback').textContent='Верно! '+q.why}else{b.classList.add('wrong');wrap.children[q.c].classList.add('correct');document.getElementById('qfeedback').textContent='Почти. '+q.why}document.getElementById('qnext').disabled=false};wrap.appendChild(b)});
 }
-document.getElementById('qnext').onclick=()=>{if(!answered)return;if(qi<questions.length-1){qi++;showQuestion()}else{document.getElementById('quiz').innerHTML=`<div class="visual"><div style="font-size:65px">🏁</div><h2 style="margin:10px 0">Квест пройден!</h2><div class="result">${score} из ${questions.length}</div><p>Главное — ты теперь видишь, как из данных и действий строятся большие программы.</p><button class="action primary" onclick="location.reload()">Пройти ещё раз</button></div>`}};
+function advanceQuiz(){
+ if(!answered)return;
+ if(qi<questions.length-1){qi++;showQuestion()}
+ else{document.getElementById('quiz').innerHTML=`<div class="visual"><div style="font-size:65px">🏁</div><h2 style="margin:10px 0">Квест пройден!</h2><div class="result">${score} из ${questions.length}</div><p>Главное — ты теперь видишь, как из данных и действий строятся большие программы.</p><button class="action primary" onclick="location.reload()">Пройти ещё раз</button></div>`}
+}
 requestAnimationFrame(render);
 </script>
 </body>
