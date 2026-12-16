@@ -374,6 +374,246 @@ function createNotice(type, message) {
 4. У объектов общий способ вызова, но реализация действия различается.
 5. Соответствие задаче, корректность, граничные случаи, безопасность и качество.
 
+## Практические примеры на языке C#
+
+### 1. Данные и действия
+
+В C# переменная обычно объявляется с указанием типа. Список `List<T>` хранит элементы одного типа; `foreach` последовательно обрабатывает каждый элемент.
+
+```csharp
+string playerName = "Лиса";
+int health = 100;
+bool hasKey = true;
+
+health -= 10;
+
+List<string> items = new() { "Кофе", "Чай", "Пирог" };
+foreach (string item in items)
+{
+    Console.WriteLine(item);
+}
+```
+
+Метод принимает входные значения и возвращает результат:
+
+```csharp
+double CalculateTotal(List<double> prices)
+{
+    double total = 0;
+    foreach (double price in prices)
+    {
+        total += price;
+    }
+    return total;
+}
+
+Console.WriteLine(CalculateTotal(new() { 250, 180 })); // 430
+```
+
+### 2. Класс и объект
+
+Класс описывает свойства и методы сущности. Конструктор задаёт начальное состояние объекта:
+
+```csharp
+class Character
+{
+    public string Name { get; set; }
+    public int Health { get; private set; } = 100;
+
+    public Character(string name)
+    {
+        Name = name;
+    }
+
+    public void Attack()
+    {
+        Console.WriteLine($"{Name} атакует!");
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (damage > 0)
+        {
+            Health -= damage;
+        }
+    }
+}
+
+Character fox = new Character("Лиса");
+fox.Attack();
+fox.TakeDamage(10);
+Console.WriteLine(fox.Health); // 90
+```
+
+### 3. Инкапсуляция на примере кошелька
+
+Внутреннее поле `_balance` закрыто для прямого изменения извне. Пополнение и списание проходят через проверенные методы:
+
+```csharp
+class Wallet
+{
+    private decimal _balance;
+
+    public decimal Balance => _balance;
+
+    public void Deposit(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            throw new ArgumentOutOfRangeException(
+                nameof(amount),
+                "Сумма должна быть положительной");
+        }
+
+        _balance += amount;
+    }
+
+    public bool Withdraw(decimal amount)
+    {
+        if (amount <= 0 || amount > _balance)
+        {
+            return false;
+        }
+
+        _balance -= amount;
+        return true;
+    }
+}
+```
+
+### 4. Наследование и полиморфизм
+
+Базовый класс описывает общие свойства, а производные классы переопределяют типовое поведение:
+
+```csharp
+abstract class Media
+{
+    public string Title { get; set; }
+
+    protected Media(string title)
+    {
+        Title = title;
+    }
+
+    public abstract void Play();
+}
+
+class Music : Media
+{
+    public Music(string title) : base(title) { }
+
+    public override void Play()
+    {
+        Console.WriteLine($"Звучит музыка: {Title}");
+    }
+}
+
+class Video : Media
+{
+    public Video(string title) : base(title) { }
+
+    public override void Play()
+    {
+        Console.WriteLine($"Запускается видео: {Title}");
+    }
+}
+
+List<Media> playlist = new()
+{
+    new Music("Спокойный вечер"),
+    new Video("Объекты в деле")
+};
+
+foreach (Media media in playlist)
+{
+    media.Play();
+}
+```
+
+### 5. Практический мини-проект: заказ в кафе
+
+Следующий пример объединяет несколько объектов и использует интерфейс для способов оплаты:
+
+```csharp
+class OrderItem
+{
+    public string Name { get; }
+    public decimal Price { get; }
+
+    public OrderItem(string name, decimal price)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Название товара не может быть пустым");
+        }
+        if (price < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(price));
+        }
+
+        Name = name;
+        Price = price;
+    }
+}
+
+class CafeOrder
+{
+    private readonly List<OrderItem> _items = new();
+
+    public bool IsPaid { get; private set; }
+    public IReadOnlyCollection<OrderItem> Items => _items;
+
+    public void AddItem(OrderItem item)
+    {
+        if (IsPaid)
+        {
+            throw new InvalidOperationException("Оплаченный заказ нельзя изменить");
+        }
+        _items.Add(item);
+    }
+
+    public decimal CalculateTotal()
+    {
+        return _items.Sum(item => item.Price);
+    }
+
+    public void Pay(IPaymentMethod payment)
+    {
+        if (_items.Count == 0)
+        {
+            throw new InvalidOperationException("Нельзя оплатить пустой заказ");
+        }
+
+        if (payment.Pay(CalculateTotal()))
+        {
+            IsPaid = true;
+        }
+    }
+}
+
+interface IPaymentMethod
+{
+    bool Pay(decimal amount);
+}
+
+class CashPayment : IPaymentMethod
+{
+    public bool Pay(decimal amount)
+    {
+        Console.WriteLine($"Оплата наличными: {amount:C}");
+        return true;
+    }
+}
+
+CafeOrder order = new();
+order.AddItem(new OrderItem("Кофе", 250));
+order.AddItem(new OrderItem("Пирог", 180));
+
+Console.WriteLine($"Итого: {order.CalculateTotal():C}");
+order.Pay(new CashPayment());
+Console.WriteLine(order.IsPaid);
+```
+
 ## Дополнительное упражнение
 
 Спроектируйте объект `Order` для приложения доставки:
