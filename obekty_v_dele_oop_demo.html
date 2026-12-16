@@ -127,6 +127,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(()=>{
 }));
 function render(){
  const s=slides[index];slideEl.innerHTML=`<div class="kicker">${s.time}</div><h1>${s.title}</h1>${s.sub?`<p class="lead">${s.sub}</p>`:''}${s.body}`;slideEl.classList.toggle('compact',compactSlides.has(index+1)||window.innerWidth<=720||window.innerHeight<=760);slideEl.scrollTop=0;
+ if(index===1)slideEl.querySelectorAll('.grid3 .card .big-label').forEach(label=>label.remove());
  slideEl.classList.remove('is-entering-next','is-entering-prev');void slideEl.offsetWidth;slideEl.classList.add(`is-entering-${transitionDirection}`);
  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.transform='scaleX('+((index+1)/slides.length)+')';
  document.getElementById('prev').disabled=index===0;document.getElementById('next').textContent=index===slides.length-1?'Начать сначала':'Далее';
