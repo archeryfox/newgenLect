@@ -13,8 +13,10 @@ button{font:inherit;cursor:pointer;border:0}
 .deck{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column}.top{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 4vw;border-bottom:1px solid #ffffff12;color:var(--muted);font-size:12px;letter-spacing:.04em}
 .brand{color:var(--ink);font-weight:700;letter-spacing:.02em}.brand span{color:var(--cyan)}
 .progress{height:3px;background:#ffffff12}.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--cyan);transition:transform .25s ease}
-.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 5vw;min-height:0;overflow:hidden}.slide{width:min(1120px,100%);flex:none;overflow:visible;transform:scale(var(--fit-scale,1));transform-origin:center;animation:appear .28s ease forwards;opacity:1}
-@keyframes appear{from{opacity:.3}to{opacity:1}}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 5vw;min-height:0;overflow:hidden}.slide{width:min(1120px,100%);flex:none;overflow:visible;transform:scale(var(--fit-scale,1));transform-origin:center;opacity:1}
+.slide.is-entering-next{animation:slideEnterNext .28s ease both}.slide.is-entering-prev{animation:slideEnterPrev .28s ease both}
+@keyframes slideEnterNext{from{opacity:.25;transform:translateX(24px) scale(var(--fit-scale,1))}to{opacity:1;transform:scale(var(--fit-scale,1))}}
+@keyframes slideEnterPrev{from{opacity:.25;transform:translateX(-24px) scale(var(--fit-scale,1))}to{opacity:1;transform:scale(var(--fit-scale,1))}}
 .kicker{font-size:12px;letter-spacing:.04em;color:var(--cyan);font-weight:700;margin-bottom:16px}
 h1{font-size:clamp(42px,7vw,88px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px;max-width:900px}
 h2{font-size:clamp(32px,4.6vw,58px);letter-spacing:-.045em;line-height:1.02;margin:0 0 22px}
@@ -55,7 +57,6 @@ ul.clean{padding-left:20px;color:var(--muted);font-size:17px;line-height:1.7}
 
 /* Meetup stage style */
 body::before{content:none}
-.top{position:relative}.top::after{content:"В эфире";position:absolute;right:50%;transform:translateX(50%);padding:3px 8px;border:1px solid #ff7eb66b;border-radius:999px;background:#ff7eb61a;color:#ffb9d7;font-size:10px;font-weight:700;letter-spacing:.03em}
 .slide{position:relative}.slide::after{content:"";position:absolute;right:8px;top:8px;width:48px;height:48px;border:2px dashed #6ee7f947;border-radius:50%;pointer-events:none}
 .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #6ee7f942;border-radius:999px;background:#182944}
 .kicker::before{content:"●";color:#ff7eb6;font-size:8px;text-shadow:none}
@@ -109,7 +110,7 @@ const slides = [
 {time:"34–36 МИН · ИИ",title:"ЕСЛИ ИИ ПИШЕТ КОД,<br>ЗАЧЕМ УЧИТЬСЯ?",body:`<div class="grid2"><div class="visual"><div style="font-size:74px">🤖</div><div class="pill">ИИ МОЖЕТ ПРЕДЛОЖИТЬ КОД</div></div><div><p class="lead">ИИ умеет быстро генерировать решения. Но кто проверит, что они правильные, безопасные и подходят задаче?</p><div class="card"><h3>Инженер всё ещё нужен</h3><ul class="clean"><li>Понимает, что именно нужно создать.</li><li>Выбирает структуру и границы модулей.</li><li>Находит ошибки и слабые места.</li><li>Проверяет результат и отвечает за него.</li></ul></div></div></div><p class="quote">ИИ ускоряет работу. Понимание помогает не отдавать ему управление вслепую.</p>`,notes:"Спроси: «Доверили бы вы ИИ сделать игру и сразу выпустить её без проверки?» Подчеркни: основы нужны не вопреки ИИ, а чтобы использовать его осмысленно.",plain:"ИИ может генерировать код, но человек должен понимать задачу, выбирать архитектуру, проверять ошибки, безопасность и качество. ИИ ускоряет работу, но не отменяет инженерное мышление."},
 {time:"36–40 МИН · ФИНАЛЬНЫЙ КВИЗ",title:"ПРОВЕРИМ,<br>ЧТО ОСТАЛОСЬ В ГОЛОВЕ",sub:"5 вопросов. Это не экзамен — проверяем, как работает логика.",body:`<div id="quiz"><div class="pill" id="qnum">ВОПРОС 1 ИЗ 5</div><h3 id="qtext" style="font-size:25px;margin-top:17px">Что такое объект?</h3><div class="answers" id="qanswers"></div><div class="feedback" id="qfeedback"></div><button class="action primary" id="qnext" style="margin-top:15px" disabled>Следующий вопрос</button><div class="result" id="qresult"></div></div><a class="action primary practice-link" href="./csharp-oop-practice.html">Практические задачи</a>`,notes:"Проведи квиз как игру. После каждого ответа попроси коротко объяснить почему. В конце поздравь не за баллы, а за понимание связей между понятиями.",plain:"Финальная проверка: объект объединяет данные и действия; класс описывает структуру; инкапсуляция контролирует доступ; наследование расширяет; полиморфизм даёт разные реализации общего интерфейса."}
 ];
-let index=0;const compactSlides=new Set([2,3,8,9,10,11,12,15,16,17,18,19,20]);
+let index=0,transitionDirection='next';const compactSlides=new Set([2,3,8,9,10,11,12,15,16,17,18,19,20]);
 const slideEl=document.getElementById('slide'),stageEl=slideEl.parentElement,bar=document.getElementById('bar'),counter=document.getElementById('counter'),notes=document.getElementById('notes'),notesText=document.getElementById('notesText');
 function fitSlide(){
  const style=getComputedStyle(stageEl);
@@ -126,6 +127,7 @@ window.addEventListener('resize',()=>requestAnimationFrame(()=>{
 }));
 function render(){
  const s=slides[index];slideEl.innerHTML=`<div class="kicker">${s.time}</div><h1>${s.title}</h1>${s.sub?`<p class="lead">${s.sub}</p>`:''}${s.body}`;slideEl.classList.toggle('compact',compactSlides.has(index+1)||window.innerWidth<=720||window.innerHeight<=760);slideEl.scrollTop=0;
+ slideEl.classList.remove('is-entering-next','is-entering-prev');void slideEl.offsetWidth;slideEl.classList.add(`is-entering-${transitionDirection}`);
  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');bar.style.transform='scaleX('+((index+1)/slides.length)+')';
  document.getElementById('prev').disabled=index===0;document.getElementById('next').textContent=index===slides.length-1?'Начать сначала':'Далее';
  notesText.textContent=s.notes;notes.classList.remove('open');
@@ -142,8 +144,8 @@ function render(){
    document.getElementById('qnext').onclick=advanceQuiz;
  }
 }
-document.getElementById('prev').onclick=()=>{if(index>0){index--;render()}};
-document.getElementById('next').onclick=()=>{index=index===slides.length-1?0:index+1;render()};
+document.getElementById('prev').onclick=()=>{if(index>0){transitionDirection='prev';index--;render()}};
+document.getElementById('next').onclick=()=>{transitionDirection='next';index=index===slides.length-1?0:index+1;render()};
 document.addEventListener('keydown',e=>{
  const target=e.target;
  const isEditable=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName));
